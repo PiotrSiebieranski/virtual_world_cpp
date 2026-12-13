@@ -1,5 +1,6 @@
 #include "Antelope.h"
 #include "../core/World.h"
+#include <string_view>
 
 namespace vw::animals {
 
@@ -15,7 +16,7 @@ namespace vw::animals {
     return 'A';
   }
 
-  std::string Antelope::name() const {
+  std::string_view Antelope::name() const {
     return "Antelope";
   }
 

@@ -1,5 +1,6 @@
 #include "Tortoise.h"
 #include "../core/World.h"
+#include <string_view>
 
 namespace vw::animals {
 
@@ -15,7 +16,7 @@ namespace vw::animals {
     return 'T';
   }
 
-  std::string Tortoise::name() const {
+  std::string_view Tortoise::name() const {
     return "Turtoise";
   }
 

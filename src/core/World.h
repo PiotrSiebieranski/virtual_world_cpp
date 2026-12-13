@@ -6,6 +6,7 @@
 #include <string>
 #include <vector>
 
+#include "LogLine.h"
 #include "Organism.h"
 #include "Position.h"
 
@@ -33,7 +34,7 @@ namespace vw::core {
     ) const;
     std::optional<Position> randomFreeNeighbour(const Position &center);
 
-    void log(const std::string &message);
+    LogLine log();
     int randomInt(int bound);
     bool chance(int percent);
 

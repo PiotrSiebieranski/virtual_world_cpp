@@ -1,4 +1,5 @@
 #include "Wolf.h"
+#include <string_view>
 
 namespace vw::animals {
 
@@ -14,7 +15,7 @@ namespace vw::animals {
     return 'W';
   }
 
-  std::string Wolf::name() const {
+  std::string_view Wolf::name() const {
     return "Wolf";
   }
 

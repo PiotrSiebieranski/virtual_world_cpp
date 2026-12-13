@@ -99,8 +99,8 @@ namespace vw::core {
     return free[randomInt(static_cast<int>(free.size()))];
   }
 
-  void World::log(const std::string &message) {
-    messages_.push_back(message);
+  LogLine World::log() {
+    return LogLine(messages_);
   }
 
   int World::randomInt(int bound) {

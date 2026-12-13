@@ -30,7 +30,7 @@ namespace vw::core {
     std::optional<Position> spot = world().randomFreeNeighbour(position());
     if (!spot) { return; }
     world().addOrganism(createOffspring(*spot));
-    world().log(name() + " spread");
+    world().log() << name() << " spread";
   }
 
 }

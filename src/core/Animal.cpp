@@ -24,12 +24,12 @@ namespace vw::core {
       return;
     }
     if (defender.deflectsAttack(*this)) {
-      world().log(defender.name() + " deflected the attack of " + name());
+      world().log() << defender.name() << " deflected the attack of " << name();
       return;
     }
     const Position targetPosition = defender.position();
     if (defender.tryEscape()) {
-      world().log(defender.name() + " escaped from " + name());
+      world().log() << defender.name() << " escaped from " << name();
       world().moveOrganism(*this, targetPosition);
       return;
     }
@@ -62,16 +62,16 @@ namespace vw::core {
     std::optional<Position> spot = world().randomFreeNeighbour(position());
     if (!spot) { return; }
     world().addOrganism(createOffspring(*spot));
-    world().log(name() + " bred");
+    world().log() << name() << " bred";
   }
 
   void Animal::fight(Organism &defender, const Position &targetPosition) {
     if (strength() < defender.strength()) {
-      world().log(defender.name() + " killed " + name());
+      world().log() << defender.name() << " killed " << name();
       kill();
       return;
     }
-    world().log(name() + " killed " + defender.name());
+    world().log() << name() << " killed " << defender.name();
     defender.onEaten(*this);
     defender.kill();
     if (isAlive()) { world().moveOrganism(*this, targetPosition); }

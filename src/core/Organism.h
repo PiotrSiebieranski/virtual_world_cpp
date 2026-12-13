@@ -2,6 +2,7 @@
 
 #include <memory>
 #include <string>
+#include <string_view>
 
 #include "Position.h"
 #include "SpeciesId.h"
@@ -22,7 +23,7 @@ namespace vw::core {
 
     virtual SpeciesId speciesId() const = 0;
     virtual char symbol() const = 0;
-    virtual std::string name() const = 0;
+    virtual std::string_view name() const = 0;
     virtual std::unique_ptr<Organism> createOffspring(
         const Position &position
     ) const = 0;

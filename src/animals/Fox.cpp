@@ -15,7 +15,7 @@ namespace vw::animals {
     return 'F';
   }
 
-  std::string Fox::name() const {
+  std::string_view Fox::name() const {
     return "Fox";
   }
 
