@@ -1,5 +1,5 @@
 #include "Antelope.h"
-#include "../core/World.h"
+#include "core/World.h"
 #include <string_view>
 
 namespace vw::animals {
@@ -34,7 +34,7 @@ namespace vw::animals {
     if (!world().chance(50)) { return false; }
     std::optional<core::Position> spot = world()
                                              .randomFreeNeighbour(position());
-    if (!spot) { return false; }
+    if (!spot) return false;
     world().moveOrganism(*this, *spot);
     return true;
   }

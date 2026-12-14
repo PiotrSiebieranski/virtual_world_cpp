@@ -16,6 +16,7 @@ namespace vw::core {
     Organism(
         World &world, const Position &position, int strength, int initiative
     );
+
     virtual ~Organism() = default;
 
     virtual void action() = 0;
@@ -24,6 +25,7 @@ namespace vw::core {
     virtual SpeciesId speciesId() const = 0;
     virtual char symbol() const = 0;
     virtual std::string_view name() const = 0;
+
     virtual std::unique_ptr<Organism> createOffspring(
         const Position &position
     ) const = 0;

@@ -1,11 +1,10 @@
 #pragma once
 
 #include <memory>
-#include <string>
 #include <string_view>
 
-#include "../core/Animal.h"
-#include "../core/SpeciesId.h"
+#include "core/Animal.h"
+#include "core/SpeciesId.h"
 
 namespace vw::animals {
 

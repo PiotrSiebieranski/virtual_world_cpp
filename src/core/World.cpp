@@ -12,17 +12,20 @@ namespace vw::core {
     if (width <= 0 || height <= 0) {
       throw std::invalid_argument("World dimensions must be positive");
     }
+
     grid_.assign(static_cast<std::size_t>(width) * height, nullptr);
   }
 
   void World::executeTurn() {
     messages_.clear();
     for (Organism *organism : turnOrder()) {
-      if (organism->isAlive()) { organism->action(); }
+      if (organism->isAlive()) organism->action();
     }
+
     for (const auto &organism : organisms_) {
-      if (organism->isAlive()) { organism->incrementAge(); }
+      if (organism->isAlive()) organism->incrementAge();
     }
+
     removeDead();
   }
 
@@ -44,9 +47,9 @@ namespace vw::core {
   }
 
   Organism *World::organismAt(const Position &position) const {
-    if (!isInside(position)) { return nullptr; }
+    if (!isInside(position)) return nullptr;
     Organism *occupant = grid_[index(position)];
-    if (occupant == nullptr || !occupant->isAlive()) { return nullptr; }
+    if (occupant == nullptr || !occupant->isAlive()) return nullptr;
     return occupant;
   }
 
@@ -55,9 +58,11 @@ namespace vw::core {
     if (!isInside(position)) {
       throw std::out_of_range("Organism placed outside of the world");
     }
+
     if (organismAt(position) != nullptr) {
       throw std::logic_error("Organism placed on an occupied field");
     }
+
     grid_[index(position)] = organism.get();
     organisms_.push_back(std::move(organism));
   }
@@ -66,9 +71,11 @@ namespace vw::core {
     if (!isInside(target)) {
       throw std::out_of_range("Organism moved outside of the world");
     }
+
     if (organismAt(target) != nullptr) {
       throw std::logic_error("Organism moved onto an occupied field");
     }
+
     Organism *&oldSlot = grid_[index(organism.position())];
     if (oldSlot == &organism) { oldSlot = nullptr; }
     grid_[index(target)] = &organism;
@@ -81,21 +88,25 @@ namespace vw::core {
     const std::array<std::pair<int, int>, 4> directions{
       { { 0, -1 }, { 0, 1 }, { -1, 0 }, { 1, 0 } }
     };
+
     std::vector<Position> result;
     for (const auto &[dx, dy] : directions) {
       Position
           candidate(center.x() + dx * distance, center.y() + dy * distance);
-      if (isInside(candidate)) { result.push_back(candidate); }
+
+      if (isInside(candidate)) result.push_back(candidate);
     }
+
     return result;
   }
 
   std::optional<Position> World::randomFreeNeighbour(const Position &center) {
     std::vector<Position> free;
     for (const Position &candidate : neighbours(center, 1)) {
-      if (organismAt(candidate) == nullptr) { free.push_back(candidate); }
+      if (organismAt(candidate) == nullptr) free.push_back(candidate);
     }
-    if (free.empty()) { return std::nullopt; }
+
+    if (free.empty()) return std::nullopt;
     return free[randomInt(static_cast<int>(free.size()))];
   }
 
@@ -114,12 +125,14 @@ namespace vw::core {
   std::vector<Organism *> World::turnOrder() const {
     std::vector<Organism *> order;
     order.reserve(organisms_.size());
-    for (const auto &organism : organisms_) { order.push_back(organism.get()); }
+    for (const auto &organism : organisms_) order.push_back(organism.get());
+
     std::stable_sort(
         order.begin(), order.end(), [](const Organism *a, const Organism *b) {
           if (a->initiative() != b->initiative()) {
             return a->initiative() > b->initiative();
           }
+
           return a->age() > b->age();
         }
     );
@@ -128,8 +141,9 @@ namespace vw::core {
 
   void World::removeDead() {
     for (Organism *&slot : grid_) {
-      if (slot != nullptr && !slot->isAlive()) { slot = nullptr; }
+      if (slot != nullptr && !slot->isAlive()) slot = nullptr;
     }
+
     organisms_.erase(
         std::remove_if(
             organisms_.begin(), organisms_.end(),

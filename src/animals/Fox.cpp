@@ -1,5 +1,5 @@
 #include "Fox.h"
-#include "../core/World.h"
+#include "core/World.h"
 
 namespace vw::animals {
 
