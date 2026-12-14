@@ -59,5 +59,9 @@ namespace vw::core {
   bool Organism::tryEscape() {
     return false;
   }
+  
+  bool Organism::isImmuneToHogweed() const {
+    return false;
+  }
 
 }

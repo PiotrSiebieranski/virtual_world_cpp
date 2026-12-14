@@ -1,9 +1,9 @@
-#include "World.h"
-
 #include <algorithm>
 #include <array>
 #include <stdexcept>
 #include <utility>
+
+#include "World.h"
 
 namespace vw::core {
 
@@ -169,5 +169,28 @@ namespace vw::core {
 
     if (free.empty()) { return std::nullopt; }
     return free[randomInt(static_cast<int>(free.size()))];
+  }
+
+  Organism *World::nearestOfSpecies(
+      const Position &from, SpeciesId species
+  ) const {
+    Organism *best = nullptr;
+    int bestDistance = 0;
+
+    for (const auto &organism : organisms_) {
+      if (!organism->isAlive() || organism->speciesId() != species) {
+        continue;
+      }
+
+      const int distance = std::abs(organism->position().x() - from.x()) +
+                           std::abs(organism->position().y() - from.y());
+
+      if (best == nullptr || distance < bestDistance) {
+        best = organism.get();
+        bestDistance = distance;
+      }
+    }
+
+    return best;
   }
 }

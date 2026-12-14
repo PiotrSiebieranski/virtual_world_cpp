@@ -23,11 +23,15 @@ namespace vw::core {
     int width() const;
     int height() const;
     bool isInside(const Position &position) const;
+
     const std::vector<std::string> &messages() const;
 
+    Organism *nearestOfSpecies(const Position &from, SpeciesId species) const;
     Organism *organismAt(const Position &position) const;
+
     void addOrganism(std::unique_ptr<Organism> organism);
     void moveOrganism(Organism &organism, const Position &target);
+
     std::optional<Position> randomFreePosition();
 
     std::vector<Position> neighbours(
@@ -36,21 +40,22 @@ namespace vw::core {
 
     std::optional<Position> randomFreeNeighbour(const Position &center);
 
-    LogLine log();
     int randomInt(int bound);
     bool chance(int percent);
 
-  private:
-    std::vector<Organism *> turnOrder() const;
-    void removeDead();
-    std::size_t index(const Position &position) const;
+    LogLine log();
 
+  private:
     int width_;
     int height_;
     std::vector<Organism *> grid_;
     std::vector<std::unique_ptr<Organism>> organisms_;
     std::vector<std::string> messages_;
     std::mt19937 rng_;
+
+    void removeDead();
+    std::vector<Organism *> turnOrder() const;
+    std::size_t index(const Position &position) const;
   };
 
 }

@@ -1,5 +1,4 @@
 #include "Plant.h"
-
 #include "World.h"
 
 namespace vw::core {
@@ -28,7 +27,7 @@ namespace vw::core {
 
   void Plant::sow() {
     std::optional<Position> spot = world().randomFreeNeighbour(position());
-    if (!spot) { return; }
+    if (!spot) return;
     world().addOrganism(createOffspring(*spot));
     world().log() << name() << " spread";
   }

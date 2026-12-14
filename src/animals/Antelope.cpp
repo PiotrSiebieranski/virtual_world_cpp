@@ -1,6 +1,8 @@
-#include "Antelope.h"
-#include "core/World.h"
 #include <string_view>
+
+#include "core/World.h"
+
+#include "Antelope.h"
 
 namespace vw::animals {
 
@@ -31,7 +33,7 @@ namespace vw::animals {
   }
 
   bool Antelope::tryEscape() {
-    if (!world().chance(50)) { return false; }
+    if (!world().chance(50)) return false;
     std::optional<core::Position> spot = world()
                                              .randomFreeNeighbour(position());
     if (!spot) return false;

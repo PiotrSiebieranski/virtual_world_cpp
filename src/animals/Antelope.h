@@ -15,6 +15,7 @@ namespace vw::animals {
     core::SpeciesId speciesId() const override;
     char symbol() const override;
     std::string_view name() const override;
+
     std::unique_ptr<core::Organism> createOffspring(
         const core::Position &position
     ) const override;

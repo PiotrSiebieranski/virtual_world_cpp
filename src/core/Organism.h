@@ -31,6 +31,7 @@ namespace vw::core {
 
     virtual bool deflectsAttack(const Organism &attacker) const;
     virtual void onEaten(Organism &eater);
+    virtual bool isImmuneToHogweed() const;
 
     int strength() const;
     int initiative() const;

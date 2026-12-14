@@ -14,7 +14,7 @@ namespace vw::core {
     Dandelion,
     Guarana,
     Nightshade,
-    Hogweed
+    Hogweed,
   };
 
 }

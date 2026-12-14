@@ -1,16 +1,17 @@
-#include "Animal.h"
-
 #include <vector>
 
+#include "Animal.h"
 #include "World.h"
 
 namespace vw::core {
 
   void Animal::action() {
-    if (!wantsToMove()) { return; }
+    if (!wantsToMove()) return;
     std::optional<Position> target = chooseTarget();
-    if (!target) { return; }
+    if (!target) return;
+
     Organism *occupant = world().organismAt(*target);
+
     if (occupant == nullptr) {
       world().moveOrganism(*this, *target);
     } else {
@@ -23,16 +24,19 @@ namespace vw::core {
       breedWith(defender);
       return;
     }
+
     if (defender.deflectsAttack(*this)) {
       world().log() << defender.name() << " deflected the attack of " << name();
       return;
     }
+
     const Position targetPosition = defender.position();
     if (defender.tryEscape()) {
       world().log() << defender.name() << " escaped from " << name();
       world().moveOrganism(*this, targetPosition);
       return;
     }
+
     fight(defender, targetPosition);
   }
 
@@ -52,15 +56,16 @@ namespace vw::core {
     std::vector<Position> candidates;
     for (const Position &candidate :
          world().neighbours(position(), moveRange())) {
-      if (isAcceptableMove(candidate)) { candidates.push_back(candidate); }
+      if (isAcceptableMove(candidate)) candidates.push_back(candidate);
     }
-    if (candidates.empty()) { return std::nullopt; }
+
+    if (candidates.empty()) return std::nullopt;
     return candidates[world().randomInt(static_cast<int>(candidates.size()))];
   }
 
   void Animal::breedWith(const Organism &) {
     std::optional<Position> spot = world().randomFreeNeighbour(position());
-    if (!spot) { return; }
+    if (!spot) return;
     world().addOrganism(createOffspring(*spot));
     world().log() << name() << " bred";
   }
@@ -71,6 +76,7 @@ namespace vw::core {
       kill();
       return;
     }
+
     world().log() << name() << " killed " << defender.name();
     defender.onEaten(*this);
     defender.kill();

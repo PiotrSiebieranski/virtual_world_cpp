@@ -3,13 +3,20 @@
 #include <string>
 
 #include "animals/Antelope.h"
+#include "animals/CyberSheep.h"
 #include "animals/Fox.h"
 #include "animals/Sheep.h"
 #include "animals/Tortoise.h"
 #include "animals/Wolf.h"
+
+#include "plants/Dandelion.h"
+#include "plants/Grass.h"
+#include "plants/Guarana.h"
+#include "plants/Hogweed.h"
+#include "plants/Nightshade.h"
+
 #include "core/World.h"
 #include "io/ConsoleRenderer.h"
-#include "plants/Grass.h"
 
 namespace {
 
@@ -20,7 +27,7 @@ namespace {
   template <typename Species> void populate(vw::core::World &world, int count) {
     for (int i = 0; i < count; ++i) {
       const auto position = world.randomFreePosition();
-      if (!position) { return; }
+      if (!position) return;
       world.addOrganism(std::make_unique<Species>(world, *position));
     }
   }
@@ -31,14 +38,19 @@ int main() {
   using namespace vw;
 
   core::World world(kWidth, kHeight);
-  io::ConsoleRenderer renderer("Jan Kowalski, 123456");
+  io::ConsoleRenderer renderer("Piotr Siebierański, 210895");
 
   populate<animals::Wolf>(world, kCountPerSpecies);
   populate<animals::Sheep>(world, kCountPerSpecies);
   populate<animals::Fox>(world, kCountPerSpecies);
   populate<animals::Tortoise>(world, kCountPerSpecies);
   populate<animals::Antelope>(world, kCountPerSpecies);
+  populate<animals::CyberSheep>(world, 2);
   populate<plants::Grass>(world, kCountPerSpecies * 2);
+  populate<plants::Dandelion>(world, 3);
+  populate<plants::Guarana>(world, 3);
+  populate<plants::Nightshade>(world, 3);
+  populate<plants::Hogweed>(world, 3);
 
   renderer.render(world);
 
