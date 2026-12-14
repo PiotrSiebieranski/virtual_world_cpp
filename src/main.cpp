@@ -5,10 +5,13 @@
 #include "animals/Antelope.h"
 #include "animals/CyberSheep.h"
 #include "animals/Fox.h"
+#include "animals/Human.h"
 #include "animals/Sheep.h"
 #include "animals/Tortoise.h"
 #include "animals/Wolf.h"
 
+#include "core/Direction.h"
+#include "io/KeyboardInput.h"
 #include "plants/Dandelion.h"
 #include "plants/Grass.h"
 #include "plants/Guarana.h"
@@ -54,8 +57,29 @@ int main() {
 
   renderer.render(world);
 
-  std::string input;
-  while (std::getline(std::cin, input) && input != "q") {
+  const auto humanSpot = world.randomFreePosition();
+  world.addOrganism(std::make_unique<animals::Human>(world, *humanSpot));
+
+  io::KeyboardInput keyboard;
+  renderer.render(world);
+
+  while (true) {
+    const io::Key key = keyboard.read();
+    if (key == io::Key::Quit) break;
+    auto *human = dynamic_cast<animals::Human *>(
+        world.nearestOfSpecies(core::Position(0, 0), core::SpeciesId::Human)
+    );
+
+    if (human != nullptr) {
+      switch (key) {
+        case io::Key::Up: human->setDirection(core::Direction::Up); break;
+        case io::Key::Down: human->setDirection(core::Direction::Down); break;
+        case io::Key::Left: human->setDirection(core::Direction::Left); break;
+        case io::Key::Right: human->setDirection(core::Direction::Right); break;
+        case io::Key::Ability: human->activateAbility(); break;
+        default: break;
+      }
+    }
     world.executeTurn();
     renderer.render(world);
   }
