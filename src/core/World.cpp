@@ -102,6 +102,7 @@ namespace vw::core {
 
   std::optional<Position> World::randomFreeNeighbour(const Position &center) {
     std::vector<Position> free;
+
     for (const Position &candidate : neighbours(center, 1)) {
       if (organismAt(candidate) == nullptr) free.push_back(candidate);
     }
@@ -157,4 +158,16 @@ namespace vw::core {
     return static_cast<std::size_t>(position.y()) * width_ + position.x();
   }
 
+  std::optional<Position> World::randomFreePosition() {
+    std::vector<Position> free;
+    for (int y = 0; y < height_; ++y) {
+      for (int x = 0; x < width_; ++x) {
+        const Position candidate(x, y);
+        if (organismAt(candidate) == nullptr) free.push_back(candidate);
+      }
+    }
+
+    if (free.empty()) { return std::nullopt; }
+    return free[randomInt(static_cast<int>(free.size()))];
+  }
 }

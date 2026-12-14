@@ -4,7 +4,7 @@
 namespace vw::animals {
 
   Fox::Fox(core::World &world, const core::Position &position)
-      : Animal(world, position, 4, 4) {
+      : Animal(world, position, 3, 7) {
   }
 
   core::SpeciesId Fox::speciesId() const {

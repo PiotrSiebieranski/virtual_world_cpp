@@ -5,7 +5,7 @@
 namespace vw::animals {
 
   Tortoise::Tortoise(core::World &world, const core::Position &position)
-      : Animal(world, position, 4, 4) {
+      : Animal(world, position, 2, 1) {
   }
 
   core::SpeciesId Tortoise::speciesId() const {

@@ -28,10 +28,12 @@ namespace vw::core {
     Organism *organismAt(const Position &position) const;
     void addOrganism(std::unique_ptr<Organism> organism);
     void moveOrganism(Organism &organism, const Position &target);
+    std::optional<Position> randomFreePosition();
 
     std::vector<Position> neighbours(
         const Position &center, int distance
     ) const;
+
     std::optional<Position> randomFreeNeighbour(const Position &center);
 
     LogLine log();
