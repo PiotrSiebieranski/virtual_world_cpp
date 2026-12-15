@@ -31,7 +31,7 @@ namespace vw::core {
     }
 
     const Position targetPosition = defender.position();
-    if (defender.tryEscape()) {
+    if (defender.tryEscape(*this)) {
       world().log() << defender.name() << " escaped from " << name();
       world().moveOrganism(*this, targetPosition);
       return;
@@ -72,15 +72,26 @@ namespace vw::core {
 
   void Animal::fight(Organism &defender, const Position &targetPosition) {
     if (strength() < defender.strength()) {
-      world().log() << defender.name() << " killed " << name();
       kill();
+      if (isAlive()) {
+        world().log() << name() << " survived the attack on "
+                      << defender.name();
+      } else {
+        world().log() << defender.name() << " killed " << name();
+      }
+      return;
+    }
+
+    defender.onEaten(*this);
+    defender.kill();
+
+    if (defender.isAlive()) {
+      world().log() << defender.name() << " survived the attack of " << name();
       return;
     }
 
     world().log() << name() << " killed " << defender.name();
-    defender.onEaten(*this);
-    defender.kill();
-    if (isAlive()) { world().moveOrganism(*this, targetPosition); }
+    if (isAlive()) world().moveOrganism(*this, targetPosition);
   }
 
 }

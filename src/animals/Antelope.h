@@ -21,7 +21,7 @@ namespace vw::animals {
     ) const override;
 
   public:
-    bool tryEscape() override;
+    bool tryEscape(const Organism &attacker) override;
 
   protected:
     int moveRange() const override;

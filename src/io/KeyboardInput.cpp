@@ -1,10 +1,10 @@
-#include "KeyboardInput.h"
-
 #ifdef _WIN32
 #include <conio.h>
 #else
 #include <unistd.h>
 #endif
+
+#include "KeyboardInput.h"
 
 namespace vw::io {
 

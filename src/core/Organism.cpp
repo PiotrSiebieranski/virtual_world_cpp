@@ -32,6 +32,10 @@ namespace vw::core {
     return alive_;
   }
 
+  bool Organism::isImmortal() const {
+    return false;
+  }
+
   const Position &Organism::position() const {
     return position_;
   }
@@ -45,6 +49,7 @@ namespace vw::core {
   }
 
   void Organism::kill() {
+    if (isImmortal()) return;
     alive_ = false;
   }
 
@@ -56,12 +61,11 @@ namespace vw::core {
     position_ = position;
   }
 
-  bool Organism::tryEscape() {
-    return false;
-  }
-  
-  bool Organism::isImmuneToHogweed() const {
+  bool Organism::tryEscape(const Organism &) {
     return false;
   }
 
+  bool Organism::isImmuneToHogweed() const {
+    return false;
+  }
 }

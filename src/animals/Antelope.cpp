@@ -32,7 +32,7 @@ namespace vw::animals {
     return 2;
   }
 
-  bool Antelope::tryEscape() {
+  bool Antelope::tryEscape(const Organism &) {
     if (!world().chance(50)) return false;
     std::optional<core::Position> spot = world()
                                              .randomFreeNeighbour(position());

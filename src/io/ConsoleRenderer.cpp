@@ -1,19 +1,19 @@
-#include "ConsoleRenderer.h"
-
 #include <iostream>
 #include <utility>
-
-#include "core/Organism.h"
-#include "core/Position.h"
-#include "core/World.h"
 
 #ifdef _WIN32
 #ifndef NOMINMAX
 #define NOMINMAX
-#endif
+#endif // NOMINMAX
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
-#endif
+#endif // _WIN32
+
+#include "ConsoleRenderer.h"
+
+#include "core/Organism.h"
+#include "core/Position.h"
+#include "core/World.h"
 
 namespace vw::io {
 
@@ -33,7 +33,7 @@ namespace vw::io {
 #ifdef _WIN32
     HANDLE console = GetStdHandle(STD_OUTPUT_HANDLE);
     CONSOLE_SCREEN_BUFFER_INFO info;
-    if (!GetConsoleScreenBufferInfo(console, &info)) { return; }
+    if (!GetConsoleScreenBufferInfo(console, &info)) return;
     const DWORD cells = static_cast<DWORD>(info.dwSize.X) * info.dwSize.Y;
     const COORD origin = { 0, 0 };
     DWORD written = 0;

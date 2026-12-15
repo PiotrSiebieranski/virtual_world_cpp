@@ -30,8 +30,10 @@ namespace vw::core {
     ) const = 0;
 
     virtual bool deflectsAttack(const Organism &attacker) const;
+    virtual bool tryEscape(const Organism &attacker);
     virtual void onEaten(Organism &eater);
     virtual bool isImmuneToHogweed() const;
+    virtual bool isImmortal() const;
 
     int strength() const;
     int initiative() const;
@@ -42,8 +44,6 @@ namespace vw::core {
     void addStrength(int amount);
     void incrementAge();
     void kill();
-
-    virtual bool tryEscape();
 
   protected:
     World &world() const;

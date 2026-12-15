@@ -1,7 +1,6 @@
-// Human.cpp
-#include "Human.h"
-
 #include <stdexcept>
+
+#include "Human.h"
 
 #include "core/World.h"
 
@@ -59,9 +58,11 @@ namespace vw::animals {
       case core::Direction::Left: dx = -1; break;
       case core::Direction::Right: dx = 1; break;
     }
+
     const core::Position target(
         position().x() + dx * moveRange(), position().y() + dy * moveRange()
     );
+
     if (!world().isInside(target)) { return std::nullopt; }
     return target;
   }
@@ -78,10 +79,28 @@ namespace vw::animals {
     return "Human";
   }
 
+  bool Human::isImmortal() const {
+    return isAbilityActive();
+  }
+
   std::unique_ptr<core::Organism> Human::createOffspring(
       const core::Position &
   ) const {
     throw std::logic_error("Human cannot breed");
+  }
+
+  bool Human::tryEscape(const core::Organism &attacker) {
+    if (!isAbilityActive() || attacker.strength() <= strength()) {
+      return false;
+    }
+
+    const std::optional<core::Position>
+        spot = world().randomFreeNeighbour(position());
+
+    if (!spot) return false;
+    world().log() << name() << " evaded " << attacker.name();
+    world().moveOrganism(*this, *spot);
+    return true;
   }
 
 }
