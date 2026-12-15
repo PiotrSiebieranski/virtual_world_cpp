@@ -13,11 +13,11 @@ namespace vw::animals {
   public:
     CyberSheep(core::World &world, const core::Position &position);
 
-    bool isImmuneToHogweed() const override;
-
     core::SpeciesId speciesId() const override;
-    char symbol() const override;
+    bool isImmuneToHogweed() const override;
     std::string_view name() const override;
+    char symbol() const override;
+
     std::unique_ptr<core::Organism> createOffspring(
         const core::Position &position
     ) const override;

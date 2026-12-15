@@ -9,16 +9,17 @@
 #include "animals/Tortoise.h"
 #include "animals/Wolf.h"
 
-#include "core/Direction.h"
-#include "io/KeyboardInput.h"
 #include "plants/Dandelion.h"
 #include "plants/Grass.h"
 #include "plants/Guarana.h"
 #include "plants/Hogweed.h"
 #include "plants/Nightshade.h"
 
-#include "core/World.h"
 #include "io/ConsoleRenderer.h"
+#include "io/KeyboardInput.h"
+
+#include "core/Direction.h"
+#include "core/World.h"
 
 namespace {
 
@@ -65,7 +66,7 @@ int main() {
   while (true) {
     const io::Key key = keyboard.read();
     if (key == io::Key::Quit) break;
-    auto *human = dynamic_cast<animals::Human *>(
+    auto human = dynamic_cast<animals::Human *>(
         world.nearestOfSpecies(core::Position(0, 0), core::SpeciesId::Human)
     );
 

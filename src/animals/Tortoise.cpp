@@ -1,6 +1,8 @@
-#include "Tortoise.h"
-#include "core/World.h"
 #include <string_view>
+
+#include "Tortoise.h"
+
+#include "core/World.h"
 
 namespace vw::animals {
 

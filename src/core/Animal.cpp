@@ -5,13 +5,24 @@
 
 namespace vw::core {
 
+  int Animal::moveRange() const {
+    return 1;
+  }
+
+  bool Animal::wantsToMove() const {
+    return true;
+  }
+
+  bool Animal::isAcceptableMove(const Position &) const {
+    return true;
+  }
+
   void Animal::action() {
     if (!wantsToMove()) return;
     std::optional<Position> target = chooseTarget();
     if (!target) return;
 
     Organism *occupant = world().organismAt(*target);
-
     if (occupant == nullptr) {
       world().moveOrganism(*this, *target);
     } else {
@@ -38,18 +49,6 @@ namespace vw::core {
     }
 
     fight(defender, targetPosition);
-  }
-
-  int Animal::moveRange() const {
-    return 1;
-  }
-
-  bool Animal::wantsToMove() const {
-    return true;
-  }
-
-  bool Animal::isAcceptableMove(const Position &) const {
-    return true;
   }
 
   std::optional<Position> Animal::chooseTarget() const {

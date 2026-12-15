@@ -1,5 +1,6 @@
-#include "Sheep.h"
 #include <string_view>
+
+#include "Sheep.h"
 
 namespace vw::animals {
 

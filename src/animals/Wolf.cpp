@@ -1,5 +1,6 @@
-#include "Wolf.h"
 #include <string_view>
+
+#include "Wolf.h"
 
 namespace vw::animals {
 

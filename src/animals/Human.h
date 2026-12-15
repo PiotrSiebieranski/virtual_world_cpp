@@ -1,4 +1,3 @@
-// Human.h
 #pragma once
 
 #include <memory>
